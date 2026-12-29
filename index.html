@@ -665,7 +665,7 @@
         }
 
         .service-chip {
-            font-size: 10px;
+            font-size: 12px;
             font-weight: 800;
             letter-spacing: 0.06em;
             text-transform: uppercase;
@@ -779,10 +779,35 @@
             cursor: default;
         }
 
-        /* ── SKILLS: compact masonry cards ── */
-        .skills-grid .skill-card {
-            break-inside: avoid;
-            margin-bottom: 1rem;
+        /* ── SKILLS: aligned grid, cards in a row share the same height ── */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            gap: 1.25rem;
+        }
+
+        @media (min-width: 640px) {
+            .skills-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .skills-grid .skill-card--full,
+            .skills-grid .skill-card--wide { grid-column: 1 / -1; }
+        }
+
+        @media (min-width: 1024px) {
+            .skills-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+            .skills-grid .skill-card { grid-column: span 2; }
+            .skills-grid .skill-card--half { grid-column: span 3; }
+            .skills-grid .skill-card--wide { grid-column: span 4; }
+            .skills-grid .skill-card--full { grid-column: 1 / -1; }
+        }
+
+        .skills-grid h3 {
+            letter-spacing: 0.06em;
+        }
+
+        .skills-grid .skill-fa {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
         }
 
         .skills-grid .skill-icon,
@@ -1332,7 +1357,7 @@
         <h2 class="text-3xl font-black mb-4 text-center uppercase tracking-tighter section-title animate-delay-100">
             What I <span class="text-gold">Do</span>
         </h2>
-        <p class="text-sm text-secondary text-center max-w-2xl mx-auto mb-12">
+        <p class="text-base text-secondary text-center max-w-2xl mx-auto mb-12">
             End-to-end digital solutions, from strategy and analysis to engineering, systems, and growth.
         </p>
 
@@ -1345,7 +1370,7 @@
                             <i data-lucide="code" class="text-gold w-6 h-6"></i>
                         </div>
                         <h3 class="font-bold text-lg mb-3 text-white">Full-Stack Web Development</h3>
-                        <p class="text-xs text-secondary leading-relaxed mb-6">Clean code implementation using Python, Django, and modern React for fast, responsive, and secure digital platforms.</p>
+                        <p class="text-sm text-secondary leading-relaxed mb-6">Clean code implementation using Python, Django, and modern React for fast, responsive, and secure digital platforms.</p>
                         <div class="service-chips mt-auto"><span class="service-chip">Python</span><span class="service-chip">Django</span><span class="service-chip">React</span><span class="service-chip">Node.js</span><span class="service-chip">Laravel</span></div>
                     </div>
                 </div>
@@ -1355,7 +1380,7 @@
                             <i data-lucide="terminal" class="text-gold w-6 h-6"></i>
                         </div>
                         <h3 class="font-bold text-lg mb-3 text-white">Software Engineering</h3>
-                        <p class="text-xs text-secondary leading-relaxed mb-6">Designing, building, and testing maintainable software across the full SDLC with Java, Spring Boot, Python, and PHP, following MVC architecture and clean, well-documented code.</p>
+                        <p class="text-sm text-secondary leading-relaxed mb-6">Designing, building, and testing maintainable software across the full SDLC with Java, Spring Boot, Python, and PHP, following MVC architecture and clean, well-documented code.</p>
                         <div class="service-chips mt-auto"><span class="service-chip">Java</span><span class="service-chip">Spring Boot</span><span class="service-chip">PHP</span><span class="service-chip">Git</span></div>
                     </div>
                 </div>
@@ -1365,7 +1390,7 @@
                             <i data-lucide="layers" class="text-gold w-6 h-6"></i>
                         </div>
                         <h3 class="font-bold text-lg mb-3 text-white">Information Systems Development</h3>
-                        <p class="text-xs text-secondary leading-relaxed mb-6">Creating custom information and management systems, including ERP modules, records, and inventory platforms, that digitise workflows and give organisations reliable, decision-ready data.</p>
+                        <p class="text-sm text-secondary leading-relaxed mb-6">Creating custom information and management systems, including ERP modules, records, and inventory platforms, that digitise workflows and give organisations reliable, decision-ready data.</p>
                         <div class="service-chips mt-auto"><span class="service-chip">ERPNext</span><span class="service-chip">Frappe</span><span class="service-chip">Yii</span><span class="service-chip">PostgreSQL</span></div>
                     </div>
                 </div>
@@ -1375,7 +1400,7 @@
                             <i data-lucide="smartphone" class="text-gold w-6 h-6"></i>
                         </div>
                         <h3 class="font-bold text-lg mb-3 text-white">Mobile Application Development</h3>
-                        <p class="text-xs text-secondary leading-relaxed mb-6">Building cross-platform mobile apps with Flutter and Dart, connected to secure REST APIs for smooth, native-feeling experiences on Android and iOS.</p>
+                        <p class="text-sm text-secondary leading-relaxed mb-6">Building cross-platform mobile apps with Flutter and Dart, connected to secure REST APIs for smooth, native-feeling experiences on Android and iOS.</p>
                         <div class="service-chips mt-auto"><span class="service-chip">Flutter</span><span class="service-chip">Dart</span><span class="service-chip">REST APIs</span></div>
                     </div>
                 </div>
@@ -1385,7 +1410,7 @@
                             <i data-lucide="search" class="text-gold w-6 h-6"></i>
                         </div>
                         <h3 class="font-bold text-lg mb-3 text-white">Search Engine Optimization (SEO)</h3>
-                        <p class="text-xs text-secondary leading-relaxed mb-6">Optimizing websites for search engines to improve search engine rankings, visibility, and drive high-quality organic traffic.</p>
+                        <p class="text-sm text-secondary leading-relaxed mb-6">Optimizing websites for search engines to improve search engine rankings, visibility, and drive high-quality organic traffic.</p>
                         <div class="service-chips mt-auto"><span class="service-chip">Keyword Research</span><span class="service-chip">On-Page SEO</span><span class="service-chip">Technical SEO</span></div>
                     </div>
                 </div>
@@ -1395,7 +1420,7 @@
                             <i data-lucide="trending-up" class="text-gold w-6 h-6"></i>
                         </div>
                         <h3 class="font-bold text-lg mb-3 text-white">Business Analysis</h3>
-                        <p class="text-xs text-secondary leading-relaxed mb-6">Leveraging Bachelors in Business Information Technology insights to seamlessly align technical architectures with bottom-line commercial goals.</p>
+                        <p class="text-sm text-secondary leading-relaxed mb-6">Leveraging Bachelors in Business Information Technology insights to seamlessly align technical architectures with bottom-line commercial goals.</p>
                         <div class="service-chips mt-auto"><span class="service-chip">Requirements</span><span class="service-chip">Process Mapping</span><span class="service-chip">BI</span></div>
                     </div>
                 </div>
@@ -1405,7 +1430,7 @@
                             <i data-lucide="clipboard-list" class="text-gold w-6 h-6"></i>
                         </div>
                         <h3 class="font-bold text-lg mb-3 text-white">Data Entry &amp; Data Management</h3>
-                        <p class="text-xs text-secondary leading-relaxed mb-6">Accurate, verified data capture and organisation, from facility records and GPS coordinates to large spreadsheet datasets, with a strong focus on precision and consistency.</p>
+                        <p class="text-sm text-secondary leading-relaxed mb-6">Accurate, verified data capture and organisation, from facility records and GPS coordinates to large spreadsheet datasets, with a strong focus on precision and consistency.</p>
                         <div class="service-chips mt-auto"><span class="service-chip">Excel</span><span class="service-chip">Google Sheets</span><span class="service-chip">Data Verification</span></div>
                     </div>
                 </div>
@@ -1421,148 +1446,155 @@
                 <h2 class="text-3xl font-black mb-4 text-center uppercase tracking-tighter section-title animate-delay-100">
                     My <span class="text-gold">Skills</span>
                 </h2>
-                <p class="text-sm text-secondary text-center max-w-2xl mx-auto mb-12">
+                <p class="text-base text-secondary text-center max-w-2xl mx-auto mb-12">
                     The languages, frameworks, platforms, and strengths I bring to every project.
                 </p>
-                <div class="skills-grid max-w-6xl mx-auto columns-1 sm:columns-2 lg:columns-3 gap-4 sm:gap-5 animate-delay-200">
+                <div class="skills-grid max-w-6xl mx-auto animate-delay-200">
+
+                    <div class="skill-card skill-card--full glass-card-hover skill-card-framed p-4 sm:p-5 rounded-2xl luxury-card">
+                        <div class="flex items-center gap-3 mb-3">
+                            <span class="skill-group-icon"><i class="fa-solid fa-star" aria-hidden="true"></i></span>
+                            <h3 class="text-base font-black uppercase tracking-[0.12em] text-gold">Top Skills</h3>
+                        </div>
+                        <div class="flex flex-wrap gap-1.5 sm:gap-2">
+                            <span class="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[13px] font-bold hover-lift"><i class="fa-solid fa-laptop-code skill-fa" aria-hidden="true"></i>Software Development</span>
+                            <span class="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[13px] font-bold hover-lift"><i class="fa-solid fa-diagram-project skill-fa" aria-hidden="true"></i>Information Systems</span>
+                            <span class="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[13px] font-bold hover-lift"><i class="fa-solid fa-mobile-screen skill-fa" aria-hidden="true"></i>Mobile Development</span>
+                            <span class="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[13px] font-bold hover-lift"><i class="fa-solid fa-link skill-fa" aria-hidden="true"></i>Blockchain Technology</span>
+                            <span class="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[13px] font-bold hover-lift"><i class="fa-solid fa-brain skill-fa" aria-hidden="true"></i>Artificial Intelligence</span>
+                            <span class="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[13px] font-bold hover-lift"><i class="fa-solid fa-robot skill-fa" aria-hidden="true"></i>Machine Learning</span>
+                            <span class="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[13px] font-bold hover-lift"><i class="fa-solid fa-wand-magic-sparkles skill-fa" aria-hidden="true"></i>Generative AI</span>
+                            <span class="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[13px] font-bold hover-lift"><i class="fa-solid fa-pen-ruler skill-fa" aria-hidden="true"></i>UI/UX Design</span>
+                            <span class="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[13px] font-bold hover-lift"><i class="fa-solid fa-hand-pointer skill-fa" aria-hidden="true"></i>Human Computer Interaction</span>
+                            <span class="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[13px] font-bold hover-lift"><i class="fa-solid fa-chart-line skill-fa" aria-hidden="true"></i>Business Intelligence</span>
+                            <span class="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[13px] font-bold hover-lift"><i class="fa-solid fa-magnifying-glass-chart skill-fa" aria-hidden="true"></i>Search Engine Optimization</span>
+                            <span class="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[13px] font-bold hover-lift"><i class="fa-solid fa-table skill-fa" aria-hidden="true"></i>Database Management</span>
+                            <span class="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[13px] font-bold hover-lift"><i class="fa-solid fa-keyboard skill-fa" aria-hidden="true"></i>Data Entry</span>
+                            <span class="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[13px] font-bold hover-lift"><i class="fa-solid fa-network-wired skill-fa" aria-hidden="true"></i>Networking</span>
+                            <span class="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[13px] font-bold hover-lift"><i class="fa-solid fa-list-check skill-fa" aria-hidden="true"></i>Project Management</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-card skill-card--half glass-card-hover skill-card-framed p-4 sm:p-5 rounded-2xl luxury-card">
+                        <div class="flex items-center gap-3 mb-3">
+                            <span class="skill-group-icon"><i class="fa-solid fa-code" aria-hidden="true"></i></span>
+                            <h3 class="text-base font-black uppercase tracking-[0.12em] text-gold">Programming Languages</h3>
+                        </div>
+                        <div class="flex flex-wrap gap-1.5 sm:gap-2">
+                            <span class="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[13px] font-bold hover-lift"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="" class="skill-icon" loading="lazy">Python</span>
+                            <span class="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[13px] font-bold hover-lift"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" alt="" class="skill-icon" loading="lazy">Java</span>
+                            <span class="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[13px] font-bold hover-lift"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="" class="skill-icon" loading="lazy">JavaScript</span>
+                            <span class="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[13px] font-bold hover-lift"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg" alt="" class="skill-icon" loading="lazy">TypeScript</span>
+                            <span class="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[13px] font-bold hover-lift"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-original.svg" alt="" class="skill-icon" loading="lazy">PHP</span>
+                            <span class="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[13px] font-bold hover-lift"><i class="fa-solid fa-database skill-fa" aria-hidden="true"></i>SQL</span>
+                            <span class="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[13px] font-bold hover-lift"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/dart/dart-original.svg" alt="" class="skill-icon" loading="lazy">Dart</span>
+                            <span class="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[13px] font-bold hover-lift"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/solidity/solidity-original.svg" alt="" class="skill-icon skill-icon--light" loading="lazy">Solidity</span>
+                            <span class="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[13px] font-bold hover-lift"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="" class="skill-icon" loading="lazy">HTML5</span>
+                            <span class="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[13px] font-bold hover-lift"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="" class="skill-icon" loading="lazy">CSS3</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-card skill-card--half glass-card-hover skill-card-framed p-4 sm:p-5 rounded-2xl luxury-card">
+                        <div class="flex items-center gap-3 mb-3">
+                            <span class="skill-group-icon"><i class="fa-solid fa-cubes" aria-hidden="true"></i></span>
+                            <h3 class="text-base font-black uppercase tracking-[0.12em] text-gold">Frameworks &amp; Libraries</h3>
+                        </div>
+                        <div class="flex flex-wrap gap-1.5 sm:gap-2">
+                            <span class="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[13px] font-bold hover-lift"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/django/django-plain.svg" alt="" class="skill-icon skill-icon--light" loading="lazy">Django</span>
+                            <span class="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[13px] font-bold hover-lift"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/django/django-plain.svg" alt="" class="skill-icon skill-icon--light" loading="lazy">Django REST Framework</span>
+                            <span class="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[13px] font-bold hover-lift"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/spring/spring-original.svg" alt="" class="skill-icon" loading="lazy">Spring Boot</span>
+                            <span class="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[13px] font-bold hover-lift"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/laravel/laravel-original.svg" alt="" class="skill-icon" loading="lazy">Laravel</span>
+                            <span class="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[13px] font-bold hover-lift"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/yii/yii-original.svg" alt="" class="skill-icon" loading="lazy">Yii Framework</span>
+                            <span class="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[13px] font-bold hover-lift"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" alt="" class="skill-icon" loading="lazy">React</span>
+                            <span class="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[13px] font-bold hover-lift"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/angular/angular-original.svg" alt="" class="skill-icon" loading="lazy">Angular</span>
+                            <span class="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[13px] font-bold hover-lift"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" alt="" class="skill-icon" loading="lazy">Node.js</span>
+                            <span class="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[13px] font-bold hover-lift"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/flutter/flutter-original.svg" alt="" class="skill-icon" loading="lazy">Flutter</span>
+                            <span class="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[13px] font-bold hover-lift"><img src="https://cdn.jsdelivr.net/npm/simple-icons@13/icons/frappe.svg" alt="" class="skill-icon skill-icon--light" loading="lazy">Frappe</span>
+                            <span class="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[13px] font-bold hover-lift"><img src="https://cdn.jsdelivr.net/npm/simple-icons@13/icons/erpnext.svg" alt="" class="skill-icon skill-icon--light" loading="lazy">ERPNext</span>
+                            <span class="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[13px] font-bold hover-lift"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bootstrap/bootstrap-original.svg" alt="" class="skill-icon" loading="lazy">Bootstrap</span>
+                            <span class="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[13px] font-bold hover-lift"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg" alt="" class="skill-icon" loading="lazy">Tailwind CSS</span>
+                            <span class="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[13px] font-bold hover-lift"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jquery/jquery-original.svg" alt="" class="skill-icon skill-icon--light" loading="lazy">jQuery</span>
+                        </div>
+                    </div>
 
                     <div class="skill-card glass-card-hover skill-card-framed p-4 sm:p-5 rounded-2xl luxury-card">
                         <div class="flex items-center gap-3 mb-3">
-                            <span class="skill-group-icon"><i class="fa-solid fa-code" aria-hidden="true"></i></span>
-                            <h3 class="text-sm font-black uppercase tracking-[0.12em] text-gold">Programming Languages</h3>
-                        </div>
-                        <div class="flex flex-wrap gap-1.5 sm:gap-2">
-                            <span class="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[11px] font-bold hover-lift"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="" class="skill-icon" loading="lazy">Python</span>
-                            <span class="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[11px] font-bold hover-lift"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" alt="" class="skill-icon" loading="lazy">Java</span>
-                            <span class="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[11px] font-bold hover-lift"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="" class="skill-icon" loading="lazy">JavaScript</span>
-                            <span class="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[11px] font-bold hover-lift"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg" alt="" class="skill-icon" loading="lazy">TypeScript</span>
-                            <span class="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[11px] font-bold hover-lift"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-original.svg" alt="" class="skill-icon" loading="lazy">PHP</span>
-                            <span class="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[11px] font-bold hover-lift"><i class="fa-solid fa-database skill-fa" aria-hidden="true"></i>SQL</span>
-                            <span class="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[11px] font-bold hover-lift"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/dart/dart-original.svg" alt="" class="skill-icon" loading="lazy">Dart</span>
-                            <span class="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[11px] font-bold hover-lift"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/solidity/solidity-original.svg" alt="" class="skill-icon skill-icon--light" loading="lazy">Solidity</span>
-                            <span class="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[11px] font-bold hover-lift"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="" class="skill-icon" loading="lazy">HTML5</span>
-                            <span class="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[11px] font-bold hover-lift"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="" class="skill-icon" loading="lazy">CSS3</span>
-                        </div>
-                    </div>
-                    <div class="skill-card glass-card-hover skill-card-framed p-4 sm:p-5 rounded-2xl luxury-card">
-                        <div class="flex items-center gap-3 mb-3">
-                            <span class="skill-group-icon"><i class="fa-solid fa-cubes" aria-hidden="true"></i></span>
-                            <h3 class="text-sm font-black uppercase tracking-[0.12em] text-gold">Frameworks &amp; Libraries</h3>
-                        </div>
-                        <div class="flex flex-wrap gap-1.5 sm:gap-2">
-                            <span class="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[11px] font-bold hover-lift"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/django/django-plain.svg" alt="" class="skill-icon skill-icon--light" loading="lazy">Django</span>
-                            <span class="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[11px] font-bold hover-lift"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/django/django-plain.svg" alt="" class="skill-icon skill-icon--light" loading="lazy">Django REST Framework</span>
-                            <span class="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[11px] font-bold hover-lift"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/spring/spring-original.svg" alt="" class="skill-icon" loading="lazy">Spring Boot</span>
-                            <span class="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[11px] font-bold hover-lift"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/laravel/laravel-original.svg" alt="" class="skill-icon" loading="lazy">Laravel</span>
-                            <span class="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[11px] font-bold hover-lift"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/yii/yii-original.svg" alt="" class="skill-icon" loading="lazy">Yii Framework</span>
-                            <span class="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[11px] font-bold hover-lift"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" alt="" class="skill-icon" loading="lazy">React</span>
-                            <span class="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[11px] font-bold hover-lift"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/angular/angular-original.svg" alt="" class="skill-icon" loading="lazy">Angular</span>
-                            <span class="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[11px] font-bold hover-lift"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" alt="" class="skill-icon" loading="lazy">Node.js</span>
-                            <span class="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[11px] font-bold hover-lift"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/flutter/flutter-original.svg" alt="" class="skill-icon" loading="lazy">Flutter</span>
-                            <span class="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[11px] font-bold hover-lift"><img src="https://cdn.jsdelivr.net/npm/simple-icons@13/icons/frappe.svg" alt="" class="skill-icon skill-icon--light" loading="lazy">Frappe</span>
-                            <span class="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[11px] font-bold hover-lift"><img src="https://cdn.jsdelivr.net/npm/simple-icons@13/icons/erpnext.svg" alt="" class="skill-icon skill-icon--light" loading="lazy">ERPNext</span>
-                            <span class="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[11px] font-bold hover-lift"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bootstrap/bootstrap-original.svg" alt="" class="skill-icon" loading="lazy">Bootstrap</span>
-                            <span class="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[11px] font-bold hover-lift"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg" alt="" class="skill-icon" loading="lazy">Tailwind CSS</span>
-                            <span class="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[11px] font-bold hover-lift"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jquery/jquery-original.svg" alt="" class="skill-icon skill-icon--light" loading="lazy">jQuery</span>
-                        </div>
-                    </div>
-                    <div class="skill-card glass-card-hover skill-card-framed p-4 sm:p-5 rounded-2xl luxury-card">
-                        <div class="flex items-center gap-3 mb-3">
                             <span class="skill-group-icon"><i class="fa-solid fa-database" aria-hidden="true"></i></span>
-                            <h3 class="text-sm font-black uppercase tracking-[0.12em] text-gold">Database Technologies</h3>
+                            <h3 class="text-base font-black uppercase tracking-[0.12em] text-gold">Database Technologies</h3>
                         </div>
                         <div class="flex flex-wrap gap-1.5 sm:gap-2">
-                            <span class="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[11px] font-bold hover-lift"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" alt="" class="skill-icon skill-icon--light" loading="lazy">MySQL</span>
-                            <span class="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[11px] font-bold hover-lift"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg" alt="" class="skill-icon" loading="lazy">PostgreSQL</span>
-                            <span class="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[11px] font-bold hover-lift"><img src="https://cdn.jsdelivr.net/npm/simple-icons@13/icons/oracle.svg" alt="" class="skill-icon skill-icon--light" loading="lazy">Oracle Database</span>
-                            <span class="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[11px] font-bold hover-lift"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg" alt="" class="skill-icon" loading="lazy">MongoDB</span>
-                            <span class="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[11px] font-bold hover-lift"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/sqlite/sqlite-original.svg" alt="" class="skill-icon" loading="lazy">SQLite</span>
-                            <span class="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[11px] font-bold hover-lift"><i class="fa-solid fa-server skill-fa" aria-hidden="true"></i>DBMS</span>
+                            <span class="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[13px] font-bold hover-lift"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" alt="" class="skill-icon skill-icon--light" loading="lazy">MySQL</span>
+                            <span class="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[13px] font-bold hover-lift"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg" alt="" class="skill-icon" loading="lazy">PostgreSQL</span>
+                            <span class="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[13px] font-bold hover-lift"><img src="https://cdn.jsdelivr.net/npm/simple-icons@13/icons/oracle.svg" alt="" class="skill-icon skill-icon--light" loading="lazy">Oracle Database</span>
+                            <span class="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[13px] font-bold hover-lift"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg" alt="" class="skill-icon" loading="lazy">MongoDB</span>
+                            <span class="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[13px] font-bold hover-lift"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/sqlite/sqlite-original.svg" alt="" class="skill-icon" loading="lazy">SQLite</span>
+                            <span class="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[13px] font-bold hover-lift"><i class="fa-solid fa-server skill-fa" aria-hidden="true"></i>DBMS</span>
                         </div>
                     </div>
+
                     <div class="skill-card glass-card-hover skill-card-framed p-4 sm:p-5 rounded-2xl luxury-card">
                         <div class="flex items-center gap-3 mb-3">
                             <span class="skill-group-icon"><i class="fa-solid fa-cloud" aria-hidden="true"></i></span>
-                            <h3 class="text-sm font-black uppercase tracking-[0.12em] text-gold">Cloud &amp; DevOps</h3>
+                            <h3 class="text-base font-black uppercase tracking-[0.12em] text-gold">Cloud &amp; DevOps</h3>
                         </div>
                         <div class="flex flex-wrap gap-1.5 sm:gap-2">
-                            <span class="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[11px] font-bold hover-lift"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/amazonwebservices/amazonwebservices-original-wordmark.svg" alt="" class="skill-icon skill-icon--light" loading="lazy">AWS</span>
-                            <span class="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[11px] font-bold hover-lift"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/azure/azure-original.svg" alt="" class="skill-icon" loading="lazy">Microsoft Azure</span>
-                            <span class="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[11px] font-bold hover-lift"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/googlecloud/googlecloud-original.svg" alt="" class="skill-icon" loading="lazy">Google Cloud</span>
-                            <span class="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[11px] font-bold hover-lift"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg" alt="" class="skill-icon" loading="lazy">Docker</span>
-                            <span class="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[11px] font-bold hover-lift"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" alt="" class="skill-icon" loading="lazy">Git</span>
-                            <span class="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[11px] font-bold hover-lift"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" alt="" class="skill-icon skill-icon--light" loading="lazy">GitHub</span>
-                            <span class="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[11px] font-bold hover-lift"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/gitlab/gitlab-original.svg" alt="" class="skill-icon" loading="lazy">GitLab</span>
-                            <span class="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[11px] font-bold hover-lift"><i class="fa-solid fa-infinity skill-fa" aria-hidden="true"></i>DevOps</span>
+                            <span class="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[13px] font-bold hover-lift"><img src="https://cdn.jsdelivr.net/npm/simple-icons@13/icons/amazonwebservices.svg" alt="" class="skill-icon skill-icon--light" loading="lazy">AWS</span>
+                            <span class="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[13px] font-bold hover-lift"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/azure/azure-original.svg" alt="" class="skill-icon" loading="lazy">Microsoft Azure</span>
+                            <span class="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[13px] font-bold hover-lift"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/googlecloud/googlecloud-original.svg" alt="" class="skill-icon" loading="lazy">Google Cloud</span>
+                            <span class="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[13px] font-bold hover-lift"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg" alt="" class="skill-icon" loading="lazy">Docker</span>
+                            <span class="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[13px] font-bold hover-lift"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" alt="" class="skill-icon" loading="lazy">Git</span>
+                            <span class="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[13px] font-bold hover-lift"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" alt="" class="skill-icon skill-icon--light" loading="lazy">GitHub</span>
+                            <span class="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[13px] font-bold hover-lift"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/gitlab/gitlab-original.svg" alt="" class="skill-icon" loading="lazy">GitLab</span>
+                            <span class="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[13px] font-bold hover-lift"><i class="fa-solid fa-infinity skill-fa" aria-hidden="true"></i>DevOps</span>
                         </div>
                     </div>
+
                     <div class="skill-card glass-card-hover skill-card-framed p-4 sm:p-5 rounded-2xl luxury-card">
                         <div class="flex items-center gap-3 mb-3">
                             <span class="skill-group-icon"><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i></span>
-                            <h3 class="text-sm font-black uppercase tracking-[0.12em] text-gold">Tools &amp; Design</h3>
+                            <h3 class="text-base font-black uppercase tracking-[0.12em] text-gold">Tools &amp; Design</h3>
                         </div>
                         <div class="flex flex-wrap gap-1.5 sm:gap-2">
-                            <span class="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[11px] font-bold hover-lift"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg" alt="" class="skill-icon" loading="lazy">VS Code</span>
-                            <span class="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[11px] font-bold hover-lift"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/figma/figma-original.svg" alt="" class="skill-icon" loading="lazy">Figma</span>
-                            <span class="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[11px] font-bold hover-lift"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/canva/canva-original.svg" alt="" class="skill-icon" loading="lazy">Canva</span>
-                            <span class="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[11px] font-bold hover-lift"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/webpack/webpack-original.svg" alt="" class="skill-icon" loading="lazy">Webpack</span>
-                            <span class="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[11px] font-bold hover-lift"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/sass/sass-original.svg" alt="" class="skill-icon" loading="lazy">Sass</span>
-                            <span class="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[11px] font-bold hover-lift"><i class="fa-brands fa-microsoft skill-fa" aria-hidden="true"></i>Microsoft Office</span>
-                            <span class="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[11px] font-bold hover-lift"><i class="fa-brands fa-google skill-fa" aria-hidden="true"></i>Google Workspace</span>
+                            <span class="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[13px] font-bold hover-lift"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg" alt="" class="skill-icon" loading="lazy">VS Code</span>
+                            <span class="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[13px] font-bold hover-lift"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/figma/figma-original.svg" alt="" class="skill-icon" loading="lazy">Figma</span>
+                            <span class="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[13px] font-bold hover-lift"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/canva/canva-original.svg" alt="" class="skill-icon" loading="lazy">Canva</span>
+                            <span class="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[13px] font-bold hover-lift"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/webpack/webpack-original.svg" alt="" class="skill-icon" loading="lazy">Webpack</span>
+                            <span class="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[13px] font-bold hover-lift"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/sass/sass-original.svg" alt="" class="skill-icon" loading="lazy">Sass</span>
+                            <span class="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[13px] font-bold hover-lift"><i class="fa-brands fa-microsoft skill-fa" aria-hidden="true"></i>Microsoft Office</span>
+                            <span class="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[13px] font-bold hover-lift"><i class="fa-brands fa-google skill-fa" aria-hidden="true"></i>Google Workspace</span>
                         </div>
                     </div>
+
                     <div class="skill-card glass-card-hover skill-card-framed p-4 sm:p-5 rounded-2xl luxury-card">
                         <div class="flex items-center gap-3 mb-3">
                             <span class="skill-group-icon"><i class="fa-solid fa-sitemap" aria-hidden="true"></i></span>
-                            <h3 class="text-sm font-black uppercase tracking-[0.12em] text-gold">Architecture &amp; Methodologies</h3>
+                            <h3 class="text-base font-black uppercase tracking-[0.12em] text-gold">Architecture &amp; Methodologies</h3>
                         </div>
                         <div class="flex flex-wrap gap-1.5 sm:gap-2">
-                            <span class="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[11px] font-bold hover-lift"><i class="fa-solid fa-arrows-spin skill-fa" aria-hidden="true"></i>SDLC</span>
-                            <span class="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[11px] font-bold hover-lift"><i class="fa-solid fa-sitemap skill-fa" aria-hidden="true"></i>MVC Architecture</span>
-                            <span class="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[11px] font-bold hover-lift"><i class="fa-solid fa-plug skill-fa" aria-hidden="true"></i>REST APIs</span>
-                            <span class="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[11px] font-bold hover-lift"><i class="fa-solid fa-rocket skill-fa" aria-hidden="true"></i>MVP Development</span>
-                            <span class="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[11px] font-bold hover-lift"><i class="fa-solid fa-code-branch skill-fa" aria-hidden="true"></i>Version Control</span>
+                            <span class="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[13px] font-bold hover-lift"><i class="fa-solid fa-arrows-spin skill-fa" aria-hidden="true"></i>SDLC</span>
+                            <span class="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[13px] font-bold hover-lift"><i class="fa-solid fa-sitemap skill-fa" aria-hidden="true"></i>MVC Architecture</span>
+                            <span class="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[13px] font-bold hover-lift"><i class="fa-solid fa-plug skill-fa" aria-hidden="true"></i>REST APIs</span>
+                            <span class="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[13px] font-bold hover-lift"><i class="fa-solid fa-rocket skill-fa" aria-hidden="true"></i>MVP Development</span>
+                            <span class="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[13px] font-bold hover-lift"><i class="fa-solid fa-code-branch skill-fa" aria-hidden="true"></i>Version Control</span>
                         </div>
                     </div>
-                    <div class="skill-card glass-card-hover skill-card-framed p-4 sm:p-5 rounded-2xl luxury-card">
-                        <div class="flex items-center gap-3 mb-3">
-                            <span class="skill-group-icon"><i class="fa-solid fa-star" aria-hidden="true"></i></span>
-                            <h3 class="text-sm font-black uppercase tracking-[0.12em] text-gold">Top Skills</h3>
-                        </div>
-                        <div class="flex flex-wrap gap-1.5 sm:gap-2">
-                            <span class="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[11px] font-bold hover-lift"><i class="fa-solid fa-laptop-code skill-fa" aria-hidden="true"></i>Software Development</span>
-                            <span class="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[11px] font-bold hover-lift"><i class="fa-solid fa-diagram-project skill-fa" aria-hidden="true"></i>Information Systems</span>
-                            <span class="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[11px] font-bold hover-lift"><i class="fa-solid fa-mobile-screen skill-fa" aria-hidden="true"></i>Mobile Development</span>
-                            <span class="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[11px] font-bold hover-lift"><i class="fa-solid fa-link skill-fa" aria-hidden="true"></i>Blockchain Technology</span>
-                            <span class="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[11px] font-bold hover-lift"><i class="fa-solid fa-brain skill-fa" aria-hidden="true"></i>Artificial Intelligence</span>
-                            <span class="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[11px] font-bold hover-lift"><i class="fa-solid fa-robot skill-fa" aria-hidden="true"></i>Machine Learning</span>
-                            <span class="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[11px] font-bold hover-lift"><i class="fa-solid fa-wand-magic-sparkles skill-fa" aria-hidden="true"></i>Generative AI</span>
-                            <span class="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[11px] font-bold hover-lift"><i class="fa-solid fa-pen-ruler skill-fa" aria-hidden="true"></i>UI/UX Design</span>
-                            <span class="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[11px] font-bold hover-lift"><i class="fa-solid fa-hand-pointer skill-fa" aria-hidden="true"></i>Human Computer Interaction</span>
-                            <span class="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[11px] font-bold hover-lift"><i class="fa-solid fa-chart-line skill-fa" aria-hidden="true"></i>Business Intelligence</span>
-                            <span class="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[11px] font-bold hover-lift"><i class="fa-solid fa-magnifying-glass-chart skill-fa" aria-hidden="true"></i>Search Engine Optimization</span>
-                            <span class="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[11px] font-bold hover-lift"><i class="fa-solid fa-table skill-fa" aria-hidden="true"></i>Database Management</span>
-                            <span class="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[11px] font-bold hover-lift"><i class="fa-solid fa-keyboard skill-fa" aria-hidden="true"></i>Data Entry</span>
-                            <span class="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[11px] font-bold hover-lift"><i class="fa-solid fa-network-wired skill-fa" aria-hidden="true"></i>Networking</span>
-                            <span class="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[11px] font-bold hover-lift"><i class="fa-solid fa-list-check skill-fa" aria-hidden="true"></i>Project Management</span>
-                        </div>
-                    </div>
-                    <div class="skill-card glass-card-hover skill-card-framed p-4 sm:p-5 rounded-2xl luxury-card">
+
+                    <div class="skill-card skill-card--wide glass-card-hover skill-card-framed p-4 sm:p-5 rounded-2xl luxury-card">
                         <div class="flex items-center gap-3 mb-3">
                             <span class="skill-group-icon"><i class="fa-solid fa-people-group" aria-hidden="true"></i></span>
-                            <h3 class="text-sm font-black uppercase tracking-[0.12em] text-gold">Soft Skills</h3>
+                            <h3 class="text-base font-black uppercase tracking-[0.12em] text-gold">Soft Skills</h3>
                         </div>
                         <div class="flex flex-wrap gap-1.5 sm:gap-2">
-                            <span class="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[11px] font-bold hover-lift"><i class="fa-solid fa-comments skill-fa" aria-hidden="true"></i>Communication</span>
-                            <span class="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[11px] font-bold hover-lift"><i class="fa-solid fa-lightbulb skill-fa" aria-hidden="true"></i>Creativity</span>
-                            <span class="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[11px] font-bold hover-lift"><i class="fa-solid fa-handshake skill-fa" aria-hidden="true"></i>Team Collaboration</span>
-                            <span class="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[11px] font-bold hover-lift"><i class="fa-solid fa-book-open skill-fa" aria-hidden="true"></i>Willingness to Learn</span>
-                            <span class="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[11px] font-bold hover-lift"><i class="fa-solid fa-puzzle-piece skill-fa" aria-hidden="true"></i>Problem Solving</span>
-                            <span class="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[11px] font-bold hover-lift"><i class="fa-solid fa-magnifying-glass skill-fa" aria-hidden="true"></i>Analytical Skills</span>
-                            <span class="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[11px] font-bold hover-lift"><i class="fa-solid fa-clock skill-fa" aria-hidden="true"></i>Time Management</span>
-                            <span class="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[11px] font-bold hover-lift"><i class="fa-solid fa-crosshairs skill-fa" aria-hidden="true"></i>Attention to Detail</span>
-                            <span class="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[11px] font-bold hover-lift"><i class="fa-solid fa-shuffle skill-fa" aria-hidden="true"></i>Adaptability</span>
-                            <span class="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[11px] font-bold hover-lift"><i class="fa-solid fa-rocket skill-fa" aria-hidden="true"></i>Innovation</span>
+                            <span class="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[13px] font-bold hover-lift"><i class="fa-solid fa-comments skill-fa" aria-hidden="true"></i>Communication</span>
+                            <span class="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[13px] font-bold hover-lift"><i class="fa-solid fa-lightbulb skill-fa" aria-hidden="true"></i>Creativity</span>
+                            <span class="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[13px] font-bold hover-lift"><i class="fa-solid fa-handshake skill-fa" aria-hidden="true"></i>Team Collaboration</span>
+                            <span class="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[13px] font-bold hover-lift"><i class="fa-solid fa-book-open skill-fa" aria-hidden="true"></i>Willingness to Learn</span>
+                            <span class="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[13px] font-bold hover-lift"><i class="fa-solid fa-puzzle-piece skill-fa" aria-hidden="true"></i>Problem Solving</span>
+                            <span class="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[13px] font-bold hover-lift"><i class="fa-solid fa-magnifying-glass skill-fa" aria-hidden="true"></i>Analytical Skills</span>
+                            <span class="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[13px] font-bold hover-lift"><i class="fa-solid fa-clock skill-fa" aria-hidden="true"></i>Time Management</span>
+                            <span class="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[13px] font-bold hover-lift"><i class="fa-solid fa-crosshairs skill-fa" aria-hidden="true"></i>Attention to Detail</span>
+                            <span class="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[13px] font-bold hover-lift"><i class="fa-solid fa-shuffle skill-fa" aria-hidden="true"></i>Adaptability</span>
+                            <span class="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[13px] font-bold hover-lift"><i class="fa-solid fa-rocket skill-fa" aria-hidden="true"></i>Innovation</span>
                         </div>
                     </div>
 
@@ -1712,7 +1744,7 @@
                              <div class="absolute top-0 right-0 w-16 h-16 bg-gradient-to-bl from-amber-400/20 to-transparent z-10 pointer-events-none"></div>
                              <div class="absolute inset-0 bg-gradient-to-t from-[#0f0e1a]/70 via-transparent to-transparent z-10 pointer-events-none"></div>
                              <div class="absolute top-3 left-3 z-20">
-                                 <span class="px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-[0.18em]
+                                 <span class="px-3 py-1 rounded-full text-xs font-black uppercase tracking-[0.18em]
                                         bg-amber-400/90 text-[#12102a] border border-amber-300/40">
                                      Residential
                                  </span>
@@ -1720,10 +1752,10 @@
                          </div>
                          <div class="p-6 flex flex-col flex-grow gap-3">
                              <h3 class="text-xl font-extrabold text-white tracking-tight leading-snug"> Smartspaces Residentials</h3>
-                             <p class="text-sm text-secondary leading-relaxed">Modern residential management platform — tenant onboarding, payments, maintenance requests and real-time dashboards.</p>
+                             <p class="text-base text-secondary leading-relaxed">Modern residential management platform — tenant onboarding, payments, maintenance requests and real-time dashboards.</p>
                              <div class="mt-auto pt-5 flex items-center justify-between border-t border-white/8">
-                                 <span class="text-[11px] text-muted font-medium">React · Django</span>
-                                 <span class="live-view-button inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-[11px] font-black uppercase tracking-[0.12em] transition-all duration-300">
+                                 <span class="text-[13px] text-muted font-medium">React · Django</span>
+                                 <span class="live-view-button inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-[13px] font-black uppercase tracking-[0.12em] transition-all duration-300">
                                      Live View
                                      <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
                                  </span>
@@ -1742,7 +1774,7 @@
                              <div class="absolute top-0 right-0 w-16 h-16 bg-gradient-to-bl from-amber-400/20 to-transparent z-10 pointer-events-none"></div>
                              <div class="absolute inset-0 bg-gradient-to-t from-[#0f0e1a]/70 via-transparent to-transparent z-10 pointer-events-none"></div>
                              <div class="absolute top-3 left-3 z-20">
-                                 <span class="px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-[0.18em]
+                                 <span class="px-3 py-1 rounded-full text-xs font-black uppercase tracking-[0.18em]
                                         bg-amber-400/90 text-[#12102a] border border-amber-300/40">
                                      ERP
                                  </span>
@@ -1750,10 +1782,10 @@
                          </div>
                          <div class="p-6 flex flex-col flex-grow gap-3">
                              <h3 class="text-xl font-extrabold text-white tracking-tight leading-snug"> ERP System</h3>
-                             <p class="text-sm text-secondary leading-relaxed">Enterprise Resource Planning system for streamlined business operations, inventory management, and financial tracking.</p>
+                             <p class="text-base text-secondary leading-relaxed">Enterprise Resource Planning system for streamlined business operations, inventory management, and financial tracking.</p>
                              <div class="mt-auto pt-5 flex items-center justify-between border-t border-white/8">
-                                 <span class="text-[11px] text-muted font-medium">Python · JavaScript · MySQL</span>
-                                 <span class="live-view-button inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-[11px] font-black uppercase tracking-[0.12em] transition-all duration-300">
+                                 <span class="text-[13px] text-muted font-medium">Python · JavaScript · MySQL</span>
+                                 <span class="live-view-button inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-[13px] font-black uppercase tracking-[0.12em] transition-all duration-300">
                                      Live View
                                      <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
                                  </span>
@@ -1772,7 +1804,7 @@
                               <div class="absolute top-0 right-0 w-16 h-16 bg-gradient-to-bl from-amber-400/20 to-transparent z-10 pointer-events-none"></div>
                               <div class="absolute inset-0 bg-gradient-to-t from-[#0f0e1a]/70 via-transparent to-transparent z-10 pointer-events-none"></div>
                               <div class="absolute top-3 left-3 z-20">
-                                  <span class="px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-[0.18em]
+                                  <span class="px-3 py-1 rounded-full text-xs font-black uppercase tracking-[0.18em]
                                          bg-amber-400/90 text-[#12102a] border border-amber-300/40">
                                       Ecommerce
                                   </span>
@@ -1780,10 +1812,10 @@
                           </div>
                           <div class="p-6 flex flex-col flex-grow gap-3">
                               <h3 class="text-xl font-extrabold text-white tracking-tight leading-snug"> Ecommerce System</h3>
-                              <p class="text-sm text-secondary leading-relaxed">Full-featured ecommerce platform with product catalog, shopping cart, payment integration, and order management.</p>
+                              <p class="text-base text-secondary leading-relaxed">Full-featured ecommerce platform with product catalog, shopping cart, payment integration, and order management.</p>
                               <div class="mt-auto pt-5 flex items-center justify-between border-t border-white/8">
-                                  <span class="text-[11px] text-muted font-medium">React · Medusa DB</span>
-                                  <span class="live-view-button inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-[11px] font-black uppercase tracking-[0.12em] transition-all duration-300">
+                                  <span class="text-[13px] text-muted font-medium">React · Medusa DB</span>
+                                  <span class="live-view-button inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-[13px] font-black uppercase tracking-[0.12em] transition-all duration-300">
                                       Live View
                                       <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
                                   </span>
@@ -1802,7 +1834,7 @@
                               <div class="absolute top-0 right-0 w-16 h-16 bg-gradient-to-bl from-amber-400/20 to-transparent z-10 pointer-events-none"></div>
                               <div class="absolute inset-0 bg-gradient-to-t from-[#0f0e1a]/70 via-transparent to-transparent z-10 pointer-events-none"></div>
                               <div class="absolute top-3 left-3 z-20">
-                                  <span class="px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-[0.18em]
+                                  <span class="px-3 py-1 rounded-full text-xs font-black uppercase tracking-[0.18em]
                                          bg-amber-400/90 text-[#12102a] border border-amber-300/40">
                                       Photobooth
                                   </span>
@@ -1810,10 +1842,10 @@
                           </div>
                           <div class="p-6 flex flex-col flex-grow gap-3">
                               <h3 class="text-xl font-extrabold text-white tracking-tight leading-snug"> Tunebox Photobooth</h3>
-                              <p class="text-sm text-secondary leading-relaxed">Interactive photobooth application with social sharing, custom filters, and instant printing capabilities.</p>
+                              <p class="text-base text-secondary leading-relaxed">Interactive photobooth application with social sharing, custom filters, and instant printing capabilities.</p>
                               <div class="mt-auto pt-5 flex items-center justify-between border-t border-white/8">
-                                  <span class="text-[11px] text-muted font-medium">Django · HTML · CSS </span>
-                                  <span class="live-view-button inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-[11px] font-black uppercase tracking-[0.12em] transition-all duration-300">
+                                  <span class="text-[13px] text-muted font-medium">Django · HTML · CSS </span>
+                                  <span class="live-view-button inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-[13px] font-black uppercase tracking-[0.12em] transition-all duration-300">
                                       Live View
                                       <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
                                   </span>
@@ -1832,7 +1864,7 @@
                               <div class="absolute top-0 right-0 w-16 h-16 bg-gradient-to-bl from-amber-400/20 to-transparent z-10 pointer-events-none"></div>
                               <div class="absolute inset-0 bg-gradient-to-t from-[#0f0e1a]/70 via-transparent to-transparent z-10 pointer-events-none"></div>
                               <div class="absolute top-3 left-3 z-20">
-                                  <span class="px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-[0.18em]
+                                  <span class="px-3 py-1 rounded-full text-xs font-black uppercase tracking-[0.18em]
                                          bg-amber-400/90 text-[#12102a] border border-amber-300/40">
                                       Laundry
                                   </span>
@@ -1840,10 +1872,10 @@
                           </div>
                           <div class="p-6 flex flex-col flex-grow gap-3">
                               <h3 class="text-xl font-extrabold text-white tracking-tight leading-snug"> Washdry Cleaners</h3>
-                              <p class="text-sm text-secondary leading-relaxed">Laundry management system with scheduling, inventory tracking, and customer notifications.</p>
+                              <p class="text-base text-secondary leading-relaxed">Laundry management system with scheduling, inventory tracking, and customer notifications.</p>
                               <div class="mt-auto pt-5 flex items-center justify-between border-t border-white/8">
-                                  <span class="text-[11px] text-muted font-medium">React · Node.js</span>
-                                  <span class="live-view-button inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-[11px] font-black uppercase tracking-[0.12em] transition-all duration-300">
+                                  <span class="text-[13px] text-muted font-medium">React · Node.js</span>
+                                  <span class="live-view-button inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-[13px] font-black uppercase tracking-[0.12em] transition-all duration-300">
                                       Live View
                                       <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
                                   </span>
@@ -1862,7 +1894,7 @@
                               <div class="absolute top-0 right-0 w-16 h-16 bg-gradient-to-bl from-amber-400/20 to-transparent z-10 pointer-events-none"></div>
                               <div class="absolute inset-0 bg-gradient-to-t from-[#0f0e1a]/70 via-transparent to-transparent z-10 pointer-events-none"></div>
                               <div class="absolute top-3 left-3 z-20">
-                                  <span class="px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-[0.18em]
+                                  <span class="px-3 py-1 rounded-full text-xs font-black uppercase tracking-[0.18em]
                                          bg-amber-400/90 text-[#12102a] border border-amber-300/40">
                                       Spotter
                                   </span>
@@ -1870,10 +1902,10 @@
                           </div>
                           <div class="p-6 flex flex-col flex-grow gap-3">
                               <h3 class="text-xl font-extrabold text-white tracking-tight leading-snug"> Spotter App</h3>
-                              <p class="text-sm text-secondary leading-relaxed">Real-time object detection and tracking application using computer vision and machine learning.</p>
+                              <p class="text-base text-secondary leading-relaxed">Real-time object detection and tracking application using computer vision and machine learning.</p>
                               <div class="mt-auto pt-5 flex items-center justify-between border-t border-white/8">
-                                  <span class="text-[11px] text-muted font-medium">Python · OpenCV</span>
-                                  <span class="live-view-button inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-[11px] font-black uppercase tracking-[0.12em] transition-all duration-300">
+                                  <span class="text-[13px] text-muted font-medium">Python · OpenCV</span>
+                                  <span class="live-view-button inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-[13px] font-black uppercase tracking-[0.12em] transition-all duration-300">
                                       Live View
                                       <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
                                   </span>
@@ -1891,71 +1923,108 @@
                     Work <span class="text-gold">Experience</span>
                 </h2>
                 <div class="max-w-4xl mx-auto space-y-8 animate-delay-200">
+                    <!-- Experience Card: Eclectics (current) -->
+                    <div class="glass-card-hover p-6 rounded-2xl luxury-card">
+                        <h3 class="text-xl font-black uppercase tracking-[0.12em] text-gold mb-4">Junior Software Developer</h3>
+                        <p class="text-base text-secondary mb-2">Eclectics International | Nairobi, Kenya</p>
+                        <p class="text-sm text-gold font-semibold mb-3">Aug 2026 - Present</p>
+                        <p class="text-base text-secondary leading-relaxed mb-4">
+                            I currently work as a Junior Software Developer at Eclectics International, a fintech and software solutions company, where I contribute to the development, enhancement and maintenance of banking, payment and enterprise systems. My experience includes working on banking solutions for clients such as Sidian Bank, supporting system updates, troubleshooting and error handling, contributing to payment system integrations, and developing new software solutions based on client requirements. I work across frontend and backend development, API integration and database management, applying technologies such as Java, Spring Boot, PHP, Python, Angular and JavaScript to build and maintain reliable, scalable business applications.
+                        </p>
+                        <div class="flex flex-wrap gap-3">
+                            <span class="skill-tag px-5 py-2.5 rounded-full text-sm font-bold hover-lift transition-all duration-300">Java</span>
+                            <span class="skill-tag px-5 py-2.5 rounded-full text-sm font-bold hover-lift transition-all duration-300">Spring Boot</span>
+                            <span class="skill-tag px-5 py-2.5 rounded-full text-sm font-bold hover-lift transition-all duration-300">PHP</span>
+                            <span class="skill-tag px-5 py-2.5 rounded-full text-sm font-bold hover-lift transition-all duration-300">Python</span>
+                            <span class="skill-tag px-5 py-2.5 rounded-full text-sm font-bold hover-lift transition-all duration-300">Angular</span>
+                            <span class="skill-tag px-5 py-2.5 rounded-full text-sm font-bold hover-lift transition-all duration-300">JavaScript</span>
+                            <span class="skill-tag px-5 py-2.5 rounded-full text-sm font-bold hover-lift transition-all duration-300">API Integration</span>
+                            <span class="skill-tag px-5 py-2.5 rounded-full text-sm font-bold hover-lift transition-all duration-300">Payment Systems</span>
+                        </div>
+                    </div>
+
+                    <!-- Experience Card: Eclectics -->
+                    <div class="glass-card-hover p-6 rounded-2xl luxury-card">
+                        <h3 class="text-xl font-black uppercase tracking-[0.12em] text-gold mb-4">Software Developer Intern</h3>
+                        <p class="text-base text-secondary mb-2">Eclectics International | R&amp;D Department</p>
+                        <p class="text-sm text-gold font-semibold mb-3">Aug 2025 - Nov 2025</p>
+                        <p class="text-base text-secondary leading-relaxed mb-4">
+                            During my internship in the Research and Development department, interns pitched product ideas and the strongest were selected for teams to build. My idea was among those chosen: a consolidated wallet that brings a person's bank accounts together in one place, giving them a single overview of their balances and cash flow. Working in a team, I was responsible for the admin frontend, the user interface, and the bank API integrations.
+                        </p>
+                        <div class="flex flex-wrap gap-3">
+                            <span class="skill-tag px-5 py-2.5 rounded-full text-sm font-bold hover-lift transition-all duration-300">Frontend Development</span>
+                            <span class="skill-tag px-5 py-2.5 rounded-full text-sm font-bold hover-lift transition-all duration-300">Admin Dashboard</span>
+                            <span class="skill-tag px-5 py-2.5 rounded-full text-sm font-bold hover-lift transition-all duration-300">User Interface</span>
+                            <span class="skill-tag px-5 py-2.5 rounded-full text-sm font-bold hover-lift transition-all duration-300">Bank API Integration</span>
+                            <span class="skill-tag px-5 py-2.5 rounded-full text-sm font-bold hover-lift transition-all duration-300">Product Ideation</span>
+                        </div>
+                    </div>
+
                     <!-- Experience Card 1 -->
                     <div class="glass-card-hover p-6 rounded-2xl luxury-card">
-                        <h3 class="text-base font-black uppercase tracking-[0.12em] text-gold mb-4">Data Entry Intern</h3>
-                        <p class="text-sm text-secondary mb-2">Kasha Global Inc | Remote</p>
-                        <p class="text-xs text-gold font-semibold mb-3">Oct 2025 - Nov 2025</p>
-                        <p class="text-[11px] text-secondary leading-relaxed mb-4">
+                        <h3 class="text-xl font-black uppercase tracking-[0.12em] text-gold mb-4">Data Entry Intern</h3>
+                        <p class="text-base text-secondary mb-2">Kasha Global Inc | Remote</p>
+                        <p class="text-sm text-gold font-semibold mb-3">Oct 2025 - Nov 2025</p>
+                        <p class="text-base text-secondary leading-relaxed mb-4">
                             During my data entry internship, I was responsible for extracting and organizing key information for pharmacies and hospitals, including facility names, GPS coordinates, and unique identifiers (UIDs) of the riders. The role required a high level of accuracy and attention to detail as I verified data from multiple sources and ensured every entry was correct. Throughout the internship, I strengthened my skills in data verification, time management, consistency, and working with spreadsheets and digital mapping tools, all while handling large datasets with professionalism and reliability.
                         </p>
                         <div class="flex flex-wrap gap-3">
-                            <span class="skill-tag px-5 py-2.5 rounded-full text-xs font-bold hover-lift transition-all duration-300">Data Verification</span>
-                            <span class="skill-tag px-5 py-2.5 rounded-full text-xs font-bold hover-lift transition-all duration-300">Spreadsheets</span>
-                            <span class="skill-tag px-5 py-2.5 rounded-full text-xs font-bold hover-lift transition-all duration-300">Digital Mapping</span>
-                            <span class="skill-tag px-5 py-2.5 rounded-full text-xs font-bold hover-lift transition-all duration-300">Time Management</span>
-                            <span class="skill-tag px-5 py-2.5 rounded-full text-xs font-bold hover-lift transition-all duration-300">Attention to Detail</span>
+                            <span class="skill-tag px-5 py-2.5 rounded-full text-sm font-bold hover-lift transition-all duration-300">Data Verification</span>
+                            <span class="skill-tag px-5 py-2.5 rounded-full text-sm font-bold hover-lift transition-all duration-300">Spreadsheets</span>
+                            <span class="skill-tag px-5 py-2.5 rounded-full text-sm font-bold hover-lift transition-all duration-300">Digital Mapping</span>
+                            <span class="skill-tag px-5 py-2.5 rounded-full text-sm font-bold hover-lift transition-all duration-300">Time Management</span>
+                            <span class="skill-tag px-5 py-2.5 rounded-full text-sm font-bold hover-lift transition-all duration-300">Attention to Detail</span>
                         </div>
                     </div>
                     
                     <!-- Experience Card 2 -->
                     <div class="glass-card-hover p-6 rounded-2xl luxury-card">
-                        <h3 class="text-base font-black uppercase tracking-[0.12em] text-gold mb-4">Business Information Technology Attachee</h3>
-                        <p class="text-sm text-secondary mb-2">Samchi Group | Absa Tower, Loita Street, Nairobi</p>
-                        <p class="text-xs text-gold font-semibold mb-3">Jan 2025 - Apr 2025</p>
-                        <p class="text-[11px] text-secondary leading-relaxed mb-4">
+                        <h3 class="text-xl font-black uppercase tracking-[0.12em] text-gold mb-4">Business Information Technology Attachee</h3>
+                        <p class="text-base text-secondary mb-2">Samchi Group | Absa Tower, Loita Street, Nairobi</p>
+                        <p class="text-sm text-gold font-semibold mb-3">Jan 2025 - Apr 2025</p>
+                        <p class="text-base text-secondary leading-relaxed mb-4">
                             During my attachment at Samchi Group, I gained practical experience supporting telecommunications, micro-finance, and real estate. I worked extensively with QuickBooks for financial data entry and reporting, assisted in tax compliance via the KRA iTax platform, managed customer data on the Safaricom Dealer Portal, and supported employee registration on SHA and NSSF portals. This attachment enhanced my technical skills in business software and compliance systems while strengthening my teamwork, communication, and problem-solving abilities. Overall, it provided me with valuable insight into corporate operations within a diverse business environment.
                         </p>
                         <div class="flex flex-wrap gap-3">
-                            <span class="skill-tag px-5 py-2.5 rounded-full text-xs font-bold hover-lift transition-all duration-300">QuickBooks</span>
-                            <span class="skill-tag px-5 py-2.5 rounded-full text-xs font-bold hover-lift transition-all duration-300">KRA iTax</span>
-                            <span class="skill-tag px-5 py-2.5 rounded-full text-xs font-bold hover-lift transition-all duration-300">Safaricom Dealer Portal</span>
-                            <span class="skill-tag px-5 py-2.5 rounded-full text-xs font-bold hover-lift transition-all duration-300">SHA &amp; NSSF</span>
-                            <span class="skill-tag px-5 py-2.5 rounded-full text-xs font-bold hover-lift transition-all duration-300">Compliance</span>
+                            <span class="skill-tag px-5 py-2.5 rounded-full text-sm font-bold hover-lift transition-all duration-300">QuickBooks</span>
+                            <span class="skill-tag px-5 py-2.5 rounded-full text-sm font-bold hover-lift transition-all duration-300">KRA iTax</span>
+                            <span class="skill-tag px-5 py-2.5 rounded-full text-sm font-bold hover-lift transition-all duration-300">Safaricom Dealer Portal</span>
+                            <span class="skill-tag px-5 py-2.5 rounded-full text-sm font-bold hover-lift transition-all duration-300">SHA &amp; NSSF</span>
+                            <span class="skill-tag px-5 py-2.5 rounded-full text-sm font-bold hover-lift transition-all duration-300">Compliance</span>
                         </div>
                     </div>
                     
                     <!-- Experience Card 3 -->
                     <div class="glass-card-hover p-6 rounded-2xl luxury-card">
-                        <h3 class="text-base font-black uppercase tracking-[0.12em] text-gold mb-4">Software Designer</h3>
-                        <p class="text-sm text-secondary mb-2">Tunebox Photobooth | Nairobi, Kenya</p>
-                        <p class="text-xs text-gold font-semibold mb-3">Sep 2023 - Dec 2024</p>
-                        <p class="text-[11px] text-secondary leading-relaxed mb-4">
+                        <h3 class="text-xl font-black uppercase tracking-[0.12em] text-gold mb-4">Software Designer</h3>
+                        <p class="text-base text-secondary mb-2">Tunebox Photobooth | Nairobi, Kenya</p>
+                        <p class="text-sm text-gold font-semibold mb-3">Sep 2023 - Dec 2024</p>
+                        <p class="text-base text-secondary leading-relaxed mb-4">
                             Researched, prototyped and developed the website system and dashboard, meeting all company's requirements and deadlines. This improved the search engine optimization which boosted the marketing &amp; sales by 40% from the previous year. Implemented new features and functionalities to improve user experience and increase efficiency. The booking system made it easy for clients to book the photobooth for their events. The database management system simplified the operation manager's work in planning and scheduling for the events for clients and sending them emails.
                         </p>
                         <div class="flex flex-wrap gap-3">
-                            <span class="skill-tag px-5 py-2.5 rounded-full text-xs font-bold hover-lift transition-all duration-300">Web Development</span>
-                            <span class="skill-tag px-5 py-2.5 rounded-full text-xs font-bold hover-lift transition-all duration-300">Dashboard Design</span>
-                            <span class="skill-tag px-5 py-2.5 rounded-full text-xs font-bold hover-lift transition-all duration-300">SEO</span>
-                            <span class="skill-tag px-5 py-2.5 rounded-full text-xs font-bold hover-lift transition-all duration-300">Booking System</span>
-                            <span class="skill-tag px-5 py-2.5 rounded-full text-xs font-bold hover-lift transition-all duration-300">Database Management</span>
+                            <span class="skill-tag px-5 py-2.5 rounded-full text-sm font-bold hover-lift transition-all duration-300">Web Development</span>
+                            <span class="skill-tag px-5 py-2.5 rounded-full text-sm font-bold hover-lift transition-all duration-300">Dashboard Design</span>
+                            <span class="skill-tag px-5 py-2.5 rounded-full text-sm font-bold hover-lift transition-all duration-300">SEO</span>
+                            <span class="skill-tag px-5 py-2.5 rounded-full text-sm font-bold hover-lift transition-all duration-300">Booking System</span>
+                            <span class="skill-tag px-5 py-2.5 rounded-full text-sm font-bold hover-lift transition-all duration-300">Database Management</span>
                         </div>
                     </div>
                     
                     <!-- Experience Card 4 -->
                     <div class="glass-card-hover p-6 rounded-2xl luxury-card">
-                        <h3 class="text-base font-black uppercase tracking-[0.12em] text-gold mb-4">ICT Clerk</h3>
-                        <p class="text-sm text-secondary mb-2">Independent Electoral and Boundaries Commission | Nairobi, Kenya</p>
-                        <p class="text-xs text-gold font-semibold mb-3">Jul 2022 - Aug 2022</p>
-                        <p class="text-[11px] text-secondary leading-relaxed mb-4">
+                        <h3 class="text-xl font-black uppercase tracking-[0.12em] text-gold mb-4">ICT Clerk</h3>
+                        <p class="text-base text-secondary mb-2">Independent Electoral and Boundaries Commission | Nairobi, Kenya</p>
+                        <p class="text-sm text-gold font-semibold mb-3">Jul 2022 - Aug 2022</p>
+                        <p class="text-base text-secondary leading-relaxed mb-4">
                             As an ICT Clerk, I was responsible for the setup, operation, and management of the Kenya Integrated Election Management System (KIEMS) kits at the polling station level. My role involved biometric voter verification, secure electronic transmission of results, and first-line troubleshooting of technical issues to ensure seamless polling day operations. I worked closely with the Presiding Officer and other officials to maintain data integrity and uphold the transparency of the electoral process. This position required high attention to detail, reliability, and technical competence.
                         </p>
                         <div class="flex flex-wrap gap-3">
-                            <span class="skill-tag px-5 py-2.5 rounded-full text-xs font-bold hover-lift transition-all duration-300">KIEMS</span>
-                            <span class="skill-tag px-5 py-2.5 rounded-full text-xs font-bold hover-lift transition-all duration-300">Biometric Verification</span>
-                            <span class="skill-tag px-5 py-2.5 rounded-full text-xs font-bold hover-lift transition-all duration-300">Technical Support</span>
-                            <span class="skill-tag px-5 py-2.5 rounded-full text-xs font-bold hover-lift transition-all duration-300">Data Integrity</span>
-                            <span class="skill-tag px-5 py-2.5 rounded-full text-xs font-bold hover-lift transition-all duration-300">Troubleshooting</span>
+                            <span class="skill-tag px-5 py-2.5 rounded-full text-sm font-bold hover-lift transition-all duration-300">KIEMS</span>
+                            <span class="skill-tag px-5 py-2.5 rounded-full text-sm font-bold hover-lift transition-all duration-300">Biometric Verification</span>
+                            <span class="skill-tag px-5 py-2.5 rounded-full text-sm font-bold hover-lift transition-all duration-300">Technical Support</span>
+                            <span class="skill-tag px-5 py-2.5 rounded-full text-sm font-bold hover-lift transition-all duration-300">Data Integrity</span>
+                            <span class="skill-tag px-5 py-2.5 rounded-full text-sm font-bold hover-lift transition-all duration-300">Troubleshooting</span>
                         </div>
                     </div>
                 </div>
@@ -1968,121 +2037,122 @@
             Education <span class="text-gold">& Certifications</span>
         </h2>
         
-        <div class="grid md:grid-cols-2 gap-8 mb-16">
-            
-            <div class="glass-card-hover p-6 rounded-2xl luxury-card">
-                <h3 class="text-base font-black uppercase tracking-[0.12em] text-gold mb-4">
-                    Bachelors in Business Information Technology
-                </h3>
-                <p class="text-sm text-secondary mb-2">KCA University | Nairobi, Kenya</p>
-                <p class="text-xs text-gold font-semibold mb-3">May 2022 - November 2025</p>
-                <p class="text-[11px] text-secondary leading-relaxed mb-4">
-                    Graduated with Second Class Honours (Upper Division). Relevant coursework: Database Systems, Software Engineering, Web Technologies, Business Analytics, and Project Management.
-                </p>
-                <div class="flex flex-wrap gap-3">
-                    <span class="skill-tag px-5 py-2.5 rounded-full text-xs font-bold hover-lift transition-all duration-300">Database Management</span>
-                    <span class="skill-tag px-5 py-2.5 rounded-full text-xs font-bold hover-lift transition-all duration-300">Business Analysis</span>
-                    <span class="skill-tag px-5 py-2.5 rounded-full text-xs font-bold hover-lift transition-all duration-300">Project Management</span>
-                    <span class="skill-tag px-5 py-2.5 rounded-full text-xs font-bold hover-lift transition-all duration-300">Systems Analysis</span>
-                    <span class="skill-tag px-5 py-2.5 rounded-full text-xs font-bold hover-lift transition-all duration-300">Programming Fundamentals</span>
-                </div>
-            </div>
-            
-            <div class="glass-card-hover p-6 rounded-2xl luxury-card">
-                <h3 class="text-base font-black uppercase tracking-[0.12em] text-gold mb-4">
-                    Professional Certifications
-                </h3>
-                <p class="text-sm text-secondary mb-2">Various Platforms | Online</p>
-                <p class="text-xs text-gold font-semibold mb-3">2021 - 2024</p>
-                <p class="text-[11px] text-secondary leading-relaxed mb-4">
-                    Industry-recognized certifications validating expertise in cloud technologies, databases, and modern development practices.
-                </p>
-                <div class="flex flex-wrap gap-3">
-                    <span class="skill-tag px-5 py-2.5 rounded-full text-xs font-bold hover-lift transition-all duration-300">Google Cloud</span>
-                    <span class="skill-tag px-5 py-2.5 rounded-full text-xs font-bold hover-lift transition-all duration-300">Oracle OCI</span>
-                    <span class="skill-tag px-5 py-2.5 rounded-full text-xs font-bold hover-lift transition-all duration-300">MongoDB</span>
-                    <span class="skill-tag px-5 py-2.5 rounded-full text-xs font-bold hover-lift transition-all duration-300">AWS Practitioner</span>
-                    <span class="skill-tag px-5 py-2.5 rounded-full text-xs font-bold hover-lift transition-all duration-300">Microsoft Azure</span>
-                </div>
-            </div>
-
+        <div class="glass-card-hover p-6 rounded-2xl luxury-card mb-12">
+            <h3 class="text-xl font-black uppercase tracking-[0.12em] text-gold mb-4">
+                Bachelors in Business Information Technology
+            </h3>
+            <p class="text-base text-secondary mb-2">KCA University | Nairobi, Kenya</p>
+            <p class="text-sm text-gold font-semibold mb-3">Jan 2022 - Dec 2025</p>
+            <p class="text-base text-white font-semibold mb-2">Core Areas:</p>
+            <ul class="list-disc pl-5 space-y-2 text-base text-secondary leading-relaxed">
+                <li>IT-related topics that cover software development, UX design, machine learning, generative AI, human computer interactions, database management, artificial intelligence, network systems, blockchain technology, and cybersecurity.</li>
+                <li>Business management that entails financial accounting, IS &amp; auditing systems, business intelligence, organization management, procurement, marketing, Microsoft Office, decentralized finance, and information systems.</li>
+            </ul>
         </div>
+
+        <h3 class="text-xl font-bold text-white text-center mb-8">Certificates</h3>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             <div role="button" tabindex="0" data-cert-src="images/certificates/ibm-design-thinking.jpg" data-cert-title="Enterprise Design Thinking Practitioner" class="cert-card group block glass-card-hover rounded-2xl luxury-card overflow-hidden hover-lift">
                 <div class="relative aspect-[4/3] bg-slate-950 overflow-hidden">
                     <img draggable="false" src="images/certificates/ibm-design-thinking.jpg" alt="IBM Enterprise Design Thinking Practitioner certificate awarded to Joy Kamau" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                    <span class="absolute top-3 left-3 px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest bg-amber-400 text-[#1e1b4b]">IBM</span>
+                    <span class="absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-black uppercase tracking-widest bg-amber-400 text-[#1e1b4b]">IBM</span>
                 </div>
                 <div class="p-6">
-                    <h3 class="font-extrabold text-sm tracking-wide text-white leading-snug mb-1.5">Enterprise Design Thinking Practitioner</h3>
-                    <p class="text-xs text-gold font-semibold mb-3">IBM</p>
-                    <p class="text-[11px] text-secondary leading-relaxed mb-4">Professional credential in human-centred design practice, issued March 2025.</p>
-                    <div class="pt-3 border-t border-white/8 text-[11px] font-black uppercase tracking-widest text-amber-400">View certificate</div>
+                    <h3 class="font-extrabold text-base tracking-wide text-white leading-snug mb-1.5">Enterprise Design Thinking Practitioner</h3>
+                    <p class="text-sm text-gold font-semibold mb-3">IBM</p>
+                    <p class="text-sm text-secondary leading-relaxed mb-4">Professional credential in human-centred design practice, issued March 2025.</p>
+                    <div class="pt-3 border-t border-white/8 text-[13px] font-black uppercase tracking-widest text-amber-400">View certificate</div>
                 </div>
             </div>
 
             <div role="button" tabindex="0" data-cert-src="images/certificates/kca-bbit-degree.jpg" data-cert-title="Bachelor of Business Information Technology" class="cert-card group block glass-card-hover rounded-2xl luxury-card overflow-hidden hover-lift">
                 <div class="relative aspect-[4/3] bg-slate-950 overflow-hidden">
                     <img draggable="false" src="images/certificates/kca-bbit-degree.jpg" alt="KCA University Bachelor of Business Information Technology certificate awarded to Joy Kamau" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                    <span class="absolute top-3 left-3 px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest bg-amber-400 text-[#1e1b4b]">KCA University</span>
+                    <span class="absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-black uppercase tracking-widest bg-amber-400 text-[#1e1b4b]">KCA University</span>
                 </div>
                 <div class="p-6">
-                    <h3 class="font-extrabold text-sm tracking-wide text-white leading-snug mb-1.5">Bachelor of Business Information Technology</h3>
-                    <p class="text-xs text-gold font-semibold mb-3">KCA University</p>
-                    <p class="text-[11px] text-secondary leading-relaxed mb-4">Second Class Honours (Upper Division), awarded November 2025.</p>
-                    <div class="pt-3 border-t border-white/8 text-[11px] font-black uppercase tracking-widest text-amber-400">View certificate</div>
+                    <h3 class="font-extrabold text-base tracking-wide text-white leading-snug mb-1.5">Bachelor of Business Information Technology</h3>
+                    <p class="text-sm text-gold font-semibold mb-3">KCA University</p>
+                    <p class="text-sm text-secondary leading-relaxed mb-4">Second Class Honours (Upper Division), awarded November 2025.</p>
+                    <div class="pt-3 border-t border-white/8 text-[13px] font-black uppercase tracking-widest text-amber-400">View certificate</div>
                 </div>
             </div>
 
             <div role="button" tabindex="0" data-cert-src="images/certificates/alx-ai-career-essentials.jpg" data-cert-title="AI Career Essentials" class="cert-card group block glass-card-hover rounded-2xl luxury-card overflow-hidden hover-lift">
                 <div class="relative aspect-[4/3] overflow-hidden bg-[#062e58]">
                     <img draggable="false" src="images/certificates/alx-ai-career-essentials.jpg" alt="ALX AI Career Essentials certificate awarded to Joy Kamau" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                    <span class="absolute top-3 left-3 px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest bg-emerald-400 text-[#062e58]">ALX</span>
+                    <span class="absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-black uppercase tracking-widest bg-emerald-400 text-[#062e58]">ALX</span>
                 </div>
                 <div class="p-6">
-                    <h3 class="font-extrabold text-sm tracking-wide text-white leading-snug mb-1.5">AI Career Essentials</h3>
-                    <p class="text-xs text-gold font-semibold mb-3">ALX</p>
-                    <p class="text-[11px] text-secondary leading-relaxed mb-4">8-week programme in AI-augmented professional development skills.</p>
-                    <div class="pt-3 border-t border-white/8 text-[11px] font-black uppercase tracking-widest text-amber-400">View certificate</div>
+                    <h3 class="font-extrabold text-base tracking-wide text-white leading-snug mb-1.5">AI Career Essentials</h3>
+                    <p class="text-sm text-gold font-semibold mb-3">ALX</p>
+                    <p class="text-sm text-secondary leading-relaxed mb-4">8-week programme in AI-augmented professional development skills.</p>
+                    <div class="pt-3 border-t border-white/8 text-[13px] font-black uppercase tracking-widest text-amber-400">View certificate</div>
                 </div>
             </div>
 
             <div role="button" tabindex="0" data-cert-src="images/certificates/bitcoin-diploma.jpg" data-cert-title="Bitcoin Diploma" class="cert-card group block glass-card-hover rounded-2xl luxury-card overflow-hidden hover-lift">
                 <div class="relative aspect-[4/3] overflow-hidden bg-slate-100">
                     <img draggable="false" src="images/certificates/bitcoin-diploma.jpg" alt="Bitcoin Diploma certificate awarded to Joy Kamau" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                    <span class="absolute top-3 left-3 px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest bg-amber-400 text-[#1e1b4b]">Bitcoin</span>
+                    <span class="absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-black uppercase tracking-widest bg-amber-400 text-[#1e1b4b]">Bitcoin</span>
                 </div>
                 <div class="p-6">
-                    <h3 class="font-extrabold text-sm tracking-wide text-white leading-snug mb-1.5">Bitcoin Diploma</h3>
-                    <p class="text-xs text-gold font-semibold mb-3">My First Bitcoin / The Core</p>
-                    <p class="text-[11px] text-secondary leading-relaxed mb-4">Certificate of completion for the Bitcoin Diploma online course.</p>
-                    <div class="pt-3 border-t border-white/8 text-[11px] font-black uppercase tracking-widest text-amber-400">View certificate</div>
+                    <h3 class="font-extrabold text-base tracking-wide text-white leading-snug mb-1.5">Bitcoin Diploma</h3>
+                    <p class="text-sm text-gold font-semibold mb-3">My First Bitcoin / The Core</p>
+                    <p class="text-sm text-secondary leading-relaxed mb-4">Certificate of completion for the Bitcoin Diploma online course.</p>
+                    <div class="pt-3 border-t border-white/8 text-[13px] font-black uppercase tracking-widest text-amber-400">View certificate</div>
                 </div>
             </div>
             <div role="button" tabindex="0" data-cert-src="images/certificates/mckinsey-forward.jpg" data-cert-title="Forward Program" class="cert-card group block glass-card-hover rounded-2xl luxury-card overflow-hidden hover-lift">
                 <div class="relative aspect-[4/3] overflow-hidden bg-slate-950">
                     <img draggable="false" src="images/certificates/mckinsey-forward.jpg" alt="McKinsey Forward Program certificate awarded to Joy Kamau" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                    <span class="absolute top-3 left-3 px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest bg-amber-400 text-[#1e1b4b]">McKinsey</span>
+                    <span class="absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-black uppercase tracking-widest bg-amber-400 text-[#1e1b4b]">McKinsey</span>
                 </div>
                 <div class="p-6">
-                    <h3 class="font-extrabold text-sm tracking-wide text-white leading-snug mb-1.5">Forward Program</h3>
-                    <p class="text-xs text-gold font-semibold mb-3">McKinsey &amp; Company</p>
-                    <p class="text-[11px] text-secondary leading-relaxed mb-4">Career-readiness programme covering professional skills, problem-solving, and digital essentials.</p>
-                    <div class="pt-3 border-t border-white/8 text-[11px] font-black uppercase tracking-widest text-amber-400">View certificate</div>
+                    <h3 class="font-extrabold text-base tracking-wide text-white leading-snug mb-1.5">Forward Program</h3>
+                    <p class="text-sm text-gold font-semibold mb-3">McKinsey &amp; Company</p>
+                    <p class="text-sm text-secondary leading-relaxed mb-4">Career-readiness programme covering professional skills, problem-solving, and digital essentials.</p>
+                    <div class="pt-3 border-t border-white/8 text-[13px] font-black uppercase tracking-widest text-amber-400">View certificate</div>
                 </div>
             </div>
 
             <div role="button" tabindex="0" data-cert-src="images/certificates/microsoft-power-bi.jpg" data-cert-title="Get Started Building with Power BI" class="cert-card group block glass-card-hover rounded-2xl luxury-card overflow-hidden hover-lift">
                 <div class="relative aspect-[4/3] overflow-hidden bg-slate-100">
                     <img draggable="false" src="images/certificates/microsoft-power-bi.jpg" alt="Microsoft Get Started Building with Power BI certificate awarded to Joy Kamau" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                    <span class="absolute top-3 left-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest bg-amber-400 text-[#1e1b4b]"><i class="fa-brands fa-microsoft" aria-hidden="true"></i>Microsoft</span>
+                    <span class="absolute top-3 left-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-black uppercase tracking-widest bg-amber-400 text-[#1e1b4b]"><i class="fa-brands fa-microsoft" aria-hidden="true"></i>Microsoft</span>
                 </div>
                 <div class="p-6">
-                    <h3 class="font-extrabold text-sm tracking-wide text-white leading-snug mb-1.5">Get Started Building with Power BI</h3>
-                    <p class="text-xs text-gold font-semibold mb-3">Microsoft</p>
-                    <p class="text-[11px] text-secondary leading-relaxed mb-4">Microsoft Learn training in building reports and dashboards with Power BI, completed April 2025.</p>
-                    <div class="pt-3 border-t border-white/8 text-[11px] font-black uppercase tracking-widest text-amber-400">View certificate</div>
+                    <h3 class="font-extrabold text-base tracking-wide text-white leading-snug mb-1.5">Get Started Building with Power BI</h3>
+                    <p class="text-sm text-gold font-semibold mb-3">Microsoft</p>
+                    <p class="text-sm text-secondary leading-relaxed mb-4">Microsoft Learn training in building reports and dashboards with Power BI, completed April 2025.</p>
+                    <div class="pt-3 border-t border-white/8 text-[13px] font-black uppercase tracking-widest text-amber-400">View certificate</div>
+                </div>
+            </div>
+
+            <div role="button" tabindex="0" data-cert-src="images/certificates/anthropic-ai-fluency-for-builders.jpg" data-cert-title="AI Fluency for Builders" class="cert-card group block glass-card-hover rounded-2xl luxury-card overflow-hidden hover-lift">
+                <div class="relative aspect-[4/3] overflow-hidden bg-slate-100">
+                    <img draggable="false" src="images/certificates/anthropic-ai-fluency-for-builders.jpg" alt="AI Fluency for Builders certificate awarded to Joy Wanjiru Kamau" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    <span class="absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-black uppercase tracking-widest bg-amber-400 text-[#1e1b4b]">Anthropic</span>
+                </div>
+                <div class="p-6">
+                    <h3 class="font-extrabold text-base tracking-wide text-white leading-snug mb-1.5">AI Fluency for Builders</h3>
+                    <p class="text-sm text-gold font-semibold mb-3">Claude Academy (Anthropic)</p>
+                    <p class="text-sm text-secondary leading-relaxed mb-4">Certificate of completion for the AI Fluency for Builders course by CodePath.org and Anthropic.</p>
+                    <div class="pt-3 border-t border-white/8 text-[13px] font-black uppercase tracking-widest text-amber-400">View certificate</div>
+                </div>
+            </div>
+
+            <div role="button" tabindex="0" data-cert-src="images/certificates/cisco-introduction-to-cybersecurity.jpg" data-cert-title="Introduction to Cybersecurity" class="cert-card group block glass-card-hover rounded-2xl luxury-card overflow-hidden hover-lift">
+                <div class="relative aspect-[4/3] overflow-hidden bg-slate-100">
+                    <img draggable="false" src="images/certificates/cisco-introduction-to-cybersecurity.jpg" alt="Cisco Networking Academy Introduction to Cybersecurity certificate awarded to Joy Kamau" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    <span class="absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-black uppercase tracking-widest bg-amber-400 text-[#1e1b4b]">Cisco</span>
+                </div>
+                <div class="p-6">
+                    <h3 class="font-extrabold text-base tracking-wide text-white leading-snug mb-1.5">Introduction to Cybersecurity</h3>
+                    <p class="text-sm text-gold font-semibold mb-3">Cisco Networking Academy</p>
+                    <p class="text-sm text-secondary leading-relaxed mb-4">Introductory cybersecurity course through the Cisco Networking Academy program, completed July 2022.</p>
+                    <div class="pt-3 border-t border-white/8 text-[13px] font-black uppercase tracking-widest text-amber-400">View certificate</div>
                 </div>
             </div>
         </div>
