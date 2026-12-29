@@ -878,6 +878,197 @@
             overflow: hidden;
         }
 
+        /* ── ABOUT CARDS ── */
+        .about-card {
+            padding: 1.75rem;
+            border-radius: 1rem;
+            height: 100%;
+        }
+
+        .about-card__head {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+            margin-bottom: 1rem;
+        }
+
+        .about-card__icon {
+            flex-shrink: 0;
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold);
+            background: rgba(251, 191, 36, 0.14);
+            border: 1px solid rgba(251, 191, 36, 0.35);
+        }
+
+        .about-card__title {
+            font-size: 1.05rem;
+            font-weight: 800;
+            letter-spacing: 0.02em;
+            color: var(--text-white);
+        }
+
+        @media (max-width: 640px) {
+            .about-card { padding: 1.35rem; }
+        }
+
+        /* ── PORTFOLIO DROPDOWN MENU ── */
+        .portfolio-menu {
+            position: relative;
+        }
+
+        .portfolio-menu__toggle {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 36px;
+            border-radius: 0.5rem;
+            font-size: 1rem;
+            color: var(--text-lighter);
+            border: 1px solid var(--glass-border);
+            background: rgba(30, 27, 75, 0.55);
+            transition: var(--transition-default);
+        }
+
+        .portfolio-menu__toggle:hover,
+        .portfolio-menu__toggle[aria-expanded="true"] {
+            color: var(--gold);
+            border-color: var(--gold);
+        }
+
+        .portfolio-menu__panel {
+            position: absolute;
+            top: calc(100% + 0.75rem);
+            right: 0;
+            width: 270px;
+            padding: 0.5rem;
+            border-radius: 1rem;
+            background: linear-gradient(160deg, rgba(49, 46, 129, 0.97), rgba(15, 14, 26, 0.98));
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 20px 50px rgba(8, 7, 20, 0.6);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-8px);
+            transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+        }
+
+        .portfolio-menu.is-open .portfolio-menu__panel {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+            /* Become visible instantly so the first link can take focus on open. */
+            transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s;
+        }
+
+        /* Section headings land below the fixed 5rem header when jumped to. */
+        section[id] {
+            scroll-margin-top: 5rem;
+        }
+
+        .portfolio-menu__link {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+            padding: 0.8rem 0.9rem;
+            border-radius: 0.65rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-lighter);
+            transition: var(--transition-default);
+        }
+
+        .portfolio-menu__link i {
+            width: 1.1rem;
+            text-align: center;
+            color: var(--gold);
+        }
+
+        .portfolio-menu__link:hover,
+        .portfolio-menu__link:focus-visible,
+        .portfolio-menu__link.is-current {
+            background: rgba(251, 191, 36, 0.12);
+            color: var(--gold);
+            outline: none;
+        }
+
+        /* Phones: full-width sheet under the header with large tap targets. */
+        @media (max-width: 767px) {
+            .portfolio-menu {
+                position: static;
+            }
+
+            .portfolio-menu__panel {
+                position: fixed;
+                top: 5rem;
+                left: 0.75rem;
+                right: 0.75rem;
+                width: auto;
+                max-height: calc(100vh - 6rem);
+                overflow-y: auto;
+            }
+
+            .portfolio-menu__link {
+                padding: 1rem;
+                font-size: 1rem;
+            }
+        }
+
+        /* ── CONTACT LINKS WITH BRAND LOGOS ── */
+        .contact-link {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.6rem;
+            margin: 0 -0.6rem;
+            border-radius: 14px;
+            transition: var(--transition-default);
+        }
+
+        .contact-link:hover {
+            background: rgba(251, 191, 36, 0.08);
+            transform: translateX(4px);
+        }
+
+        /* White tile so each logo keeps its real brand colors on the dark theme. */
+        .contact-logo {
+            flex-shrink: 0;
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #ffffff;
+            box-shadow: 0 6px 18px rgba(8, 7, 20, 0.35);
+            font-size: 1.35rem;
+        }
+
+        .contact-logo img {
+            width: 28px;
+            height: 28px;
+            object-fit: contain;
+        }
+
+        .contact-value {
+            display: block;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-lighter);
+            overflow-wrap: anywhere;
+            transition: var(--transition-default);
+        }
+
+        .contact-link:hover .contact-value {
+            color: var(--gold);
+        }
+
         /* ── CONTACT FORM TOAST ── */
         .form-toast {
             position: absolute;
@@ -1054,7 +1245,22 @@
                 <a href="#projects" class="hover:text-amber-400 transition-colors nav-link">Work</a>
                 <a href="#contact" class="hover:text-amber-400 transition-colors nav-link">Contact</a>
             </div>
-            <a href="#contact" class="bg-amber-400 text-black px-6 py-2 rounded-lg text-xs font-black uppercase">Consult</a>
+            <div class="flex items-center gap-3">
+                <div class="portfolio-menu" id="portfolioMenu">
+                    <button type="button" class="portfolio-menu__toggle" id="portfolioMenuToggle" aria-label="Menu" aria-haspopup="true" aria-expanded="false" aria-controls="portfolioMenuPanel">
+                        <i class="fa-solid fa-bars" aria-hidden="true"></i>
+                    </button>
+                    <div class="portfolio-menu__panel" id="portfolioMenuPanel" role="menu" aria-labelledby="portfolioMenuToggle">
+                        <a href="#about" class="portfolio-menu__link" role="menuitem"><i class="fa-solid fa-user" aria-hidden="true"></i><span>About Me</span></a>
+                        <a href="#skills" class="portfolio-menu__link" role="menuitem"><i class="fa-solid fa-code" aria-hidden="true"></i><span>My Skills</span></a>
+                        <a href="#projects" class="portfolio-menu__link" role="menuitem"><i class="fa-solid fa-folder-open" aria-hidden="true"></i><span>Projects</span></a>
+                        <a href="#experience" class="portfolio-menu__link" role="menuitem"><i class="fa-solid fa-briefcase" aria-hidden="true"></i><span>Experience</span></a>
+                        <a href="#education" class="portfolio-menu__link" role="menuitem"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i><span>Education &amp; Certificates</span></a>
+                        <a href="#contact" class="portfolio-menu__link" role="menuitem"><i class="fa-solid fa-envelope" aria-hidden="true"></i><span>Contact</span></a>
+                    </div>
+                </div>
+                <a href="#contact" class="bg-amber-400 text-black px-6 py-2 rounded-lg text-xs font-black uppercase">Consult</a>
+            </div>
         </nav>
     </header>
 
@@ -1085,25 +1291,38 @@
          
         <section id="about" style="background-image:url('images/bg3.jpg')" class="section-banner py-24">
             <div class="container mx-auto px-6">
-                <div class="grid lg:grid-cols-2 gap-16">
-                    <div class="space-y-8">
-                        <h2 class="text-3xl font-black mb-6 uppercase tracking-tighter section-title section-title-left animate-delay-100">
-                            A Bit About <span class="text-gold">Myself</span>
-                        </h2>
-                        <p class="text-secondary leading-relaxed mb-6 animate-delay-200">
-                            I am a passionate Software Developer, having done a Bachelors in Business Information Technology. I thrive at the intersection of creativity and technology, where intuitive design meets smart execution.
-                        </p>
-                        <p class="text-secondary leading-relaxed animate-delay-300">
-                            With a knack for connecting big ideas to practical solutions, I bring a well-rounded perspective shaped by both technical skills and business insight. Whether it's crafting user experiences or solving problems, I'm driven by curiosity, detail and a desire to create impact.
-                        </p>
-                    </div>
-                    <div class="glass-card-hover p-8 rounded-2xl border-l-4 border-l-amber-400 animate-delay-500">
-<p class="text-secondary leading-relaxed mb-6 animate-delay-200">
-    Driven by the urge to solve real-world problems through positive technology approaches, I leverage my Bachelors in Business Information Technology to engineer impactful digital experiences where premium service meets execution.
-</p>
-<p class="text-secondary leading-relaxed animate-delay-300">
-    My journey is fueled by a profound love for learning and a relentless pursuit of excellence. By constantly refining my skills, I bridge the gap between complex software systems and commercial needs to consistently deliver high-tier, sophisticated, and value-driven results.
-</p>                    </div>
+                <h2 class="text-3xl font-black mb-12 text-center uppercase tracking-tighter section-title animate-delay-100">
+                    A Bit About <span class="text-gold">Myself</span>
+                </h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto">
+                    <article class="about-card glass-card-hover skill-card-framed luxury-card">
+                        <div class="about-card__head">
+                            <span class="about-card__icon"><i class="fa-solid fa-user" aria-hidden="true"></i></span>
+                            <h3 class="about-card__title">Who I Am</h3>
+                        </div>
+                        <p class="text-secondary leading-relaxed text-sm sm:text-base">I am a passionate Software Developer, having done a Bachelors in Business Information Technology. I thrive at the intersection of creativity and technology, where intuitive design meets smart execution.</p>
+                    </article>
+                    <article class="about-card glass-card-hover skill-card-framed luxury-card">
+                        <div class="about-card__head">
+                            <span class="about-card__icon"><i class="fa-solid fa-lightbulb" aria-hidden="true"></i></span>
+                            <h3 class="about-card__title">How I Work</h3>
+                        </div>
+                        <p class="text-secondary leading-relaxed text-sm sm:text-base">With a knack for connecting big ideas to practical solutions, I bring a well-rounded perspective shaped by both technical skills and business insight. Whether it's crafting user experiences or solving problems, I'm driven by curiosity, detail and a desire to create impact.</p>
+                    </article>
+                    <article class="about-card glass-card-hover skill-card-framed luxury-card">
+                        <div class="about-card__head">
+                            <span class="about-card__icon"><i class="fa-solid fa-bullseye" aria-hidden="true"></i></span>
+                            <h3 class="about-card__title">What Drives Me</h3>
+                        </div>
+                        <p class="text-secondary leading-relaxed text-sm sm:text-base">Driven by the urge to solve real-world problems through positive technology approaches, I leverage my Bachelors in Business Information Technology to engineer impactful digital experiences where premium service meets execution.</p>
+                    </article>
+                    <article class="about-card glass-card-hover skill-card-framed luxury-card">
+                        <div class="about-card__head">
+                            <span class="about-card__icon"><i class="fa-solid fa-seedling" aria-hidden="true"></i></span>
+                            <h3 class="about-card__title">Always Growing</h3>
+                        </div>
+                        <p class="text-secondary leading-relaxed text-sm sm:text-base">My journey is fueled by a profound love for learning and a relentless pursuit of excellence. By constantly refining my skills, I bridge the gap between complex software systems and commercial needs to consistently deliver high-tier, sophisticated, and value-driven results.</p>
+                    </article>
                 </div>
             </div>
         </section>
@@ -2132,43 +2351,42 @@
                         <h3 class="text-2xl font-bold mb-6 text-center section-title-smaller">
                             Get In Touch
                         </h3>
-                        <div class="space-y-6">
-                            <div class="flex items-center space-x-4">
-                                <div class="icon-bg icon-bg-blue">
-                                    <i data-lucide="mail" class="text-gold"></i>
-                                </div>
-                                <div>
-                                    <p class="text-sm font-medium text-muted">Email</p>
-                                    <p class="text-lg font-semibold text-lighter">joykamau123@gmail.com</p>
-                                </div>
-                            </div>
-                            <div class="flex items-center space-x-4">
-                                <div class="icon-bg icon-bg-indigo">
-                                    <i data-lucide="phone" class="text-gold"></i>
-                                </div>
-                                <div>
-                                    <p class="text-sm font-medium text-muted">Phone</p>
-                                    <p class="text-lg font-semibold text-lighter">+254 710 580 320</p>
-                                </div>
-                            </div>
-                            <div class="flex items-center space-x-4">
-                                <div class="icon-bg icon-bg-gold">
-                                    <i data-lucide="map-pin" class="text-gold"></i>
-                                </div>
-                                <div>
-                                    <p class="text-sm font-medium text-muted">Location</p>
-                                    <p class="text-lg font-semibold text-lighter">Nairobi, Kenya</p>
-                                </div>
-                            </div>
-                            <div class="flex items-center space-x-4">
-                                <div class="icon-bg icon-bg-indigo">
-                                    <i data-lucide="linkedin" class="text-gold"></i>
-                                </div>
-                                <div>
-                                    <p class="text-sm font-medium text-muted">LinkedIn</p>
-                                    <p class="text-lg font-semibold text-lighter">linkedin.com/in/joykamau</p>
-                                </div>
-                            </div>
+                        <div class="space-y-4">
+                            <a href="mailto:joykamau123@gmail.com" class="contact-link">
+                                <span class="contact-logo"><img src="images/icons/gmail.svg" alt=""></span>
+                                <span class="min-w-0">
+                                    <span class="block text-sm font-medium text-muted">Email</span>
+                                    <span class="contact-value">joykamau123@gmail.com</span>
+                                </span>
+                            </a>
+                            <a href="tel:+254710580320" class="contact-link">
+                                <span class="contact-logo"><i class="fa-solid fa-phone" aria-hidden="true" style="color:#34A853"></i></span>
+                                <span class="min-w-0">
+                                    <span class="block text-sm font-medium text-muted">Phone</span>
+                                    <span class="contact-value">+254 710 580 320</span>
+                                </span>
+                            </a>
+                            <a href="https://wa.me/254710580320" target="_blank" rel="noopener noreferrer" class="contact-link">
+                                <span class="contact-logo"><img src="images/icons/whatsapp.svg" alt=""></span>
+                                <span class="min-w-0">
+                                    <span class="block text-sm font-medium text-muted">WhatsApp</span>
+                                    <span class="contact-value">+254 710 580 320</span>
+                                </span>
+                            </a>
+                            <a href="https://www.linkedin.com/in/joy-kamau-945725221" target="_blank" rel="noopener noreferrer" class="contact-link">
+                                <span class="contact-logo"><img src="images/icons/linkedin.svg" alt=""></span>
+                                <span class="min-w-0">
+                                    <span class="block text-sm font-medium text-muted">LinkedIn</span>
+                                    <span class="contact-value">linkedin.com/in/joy-kamau-945725221</span>
+                                </span>
+                            </a>
+                            <a href="https://github.com/SmartJk123" target="_blank" rel="noopener noreferrer" class="contact-link">
+                                <span class="contact-logo"><img src="images/icons/github.svg" alt=""></span>
+                                <span class="min-w-0">
+                                    <span class="block text-sm font-medium text-muted">GitHub</span>
+                                    <span class="contact-value">github.com/SmartJk123</span>
+                                </span>
+                            </a>
                         </div>
                     </div>
                 </div>
@@ -2663,6 +2881,39 @@
                  });
          });
          
+         // Portfolio dropdown menu
+         const portfolioMenu = document.getElementById('portfolioMenu');
+         const portfolioToggle = document.getElementById('portfolioMenuToggle');
+         const portfolioLinks = portfolioMenu.querySelectorAll('.portfolio-menu__link');
+
+         function setPortfolioMenu(open) {
+             portfolioMenu.classList.toggle('is-open', open);
+             portfolioToggle.setAttribute('aria-expanded', String(open));
+         }
+
+         portfolioToggle.addEventListener('click', () => {
+             setPortfolioMenu(!portfolioMenu.classList.contains('is-open'));
+         });
+         portfolioLinks.forEach((link) => link.addEventListener('click', () => setPortfolioMenu(false)));
+         document.addEventListener('click', (event) => {
+             if (!portfolioMenu.contains(event.target)) setPortfolioMenu(false);
+         });
+         portfolioMenu.addEventListener('keydown', (event) => {
+             const items = [...portfolioLinks];
+             const index = items.indexOf(document.activeElement);
+             if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+                 event.preventDefault();
+                 if (!portfolioMenu.classList.contains('is-open')) setPortfolioMenu(true);
+                 const step = event.key === 'ArrowDown' ? 1 : -1;
+                 items[(index + step + items.length) % items.length].focus();
+             }
+         });
+         document.addEventListener('keydown', (event) => {
+             if (event.key !== 'Escape' || !portfolioMenu.classList.contains('is-open')) return;
+             setPortfolioMenu(false);
+             portfolioToggle.focus();
+         });
+
          // Add active class to nav links based on scroll position
          const sections = document.querySelectorAll('section[id]');
          const navLinks = document.querySelectorAll('.nav-link');
@@ -2683,6 +2934,9 @@
                  if (link.getAttribute('href').substring(1) === current) {
                      link.classList.add('active');
                  }
+             });
+             portfolioLinks.forEach(link => {
+                 link.classList.toggle('is-current', link.getAttribute('href').substring(1) === current);
              });
          });
          
